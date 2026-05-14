@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login – PhishGuard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+</head>
+<body class="bg-light d-flex align-items-center justify-content-center" style="min-height:100vh;">
+
+<div class="card shadow p-4" style="width:100%; max-width:420px;">
+  <div class="text-center mb-4">
+    <h3 class="fw-bold">PhishGuard</h3>
+    <p class="text-muted">Sign in to continue</p>
+  </div>
+
+  <!-- Flash messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }} py-2">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+
+  <form method="POST" action="{{ url_for('login') }}">
+    <div class="mb-3">
+      <label class="form-label fw-semibold">Username</label>
+      <input type="text" name="username" class="form-control" placeholder="Enter username" required/>
+    </div>
+    <div class="mb-4">
+      <label class="form-label fw-semibold">Password</label>
+      <input type="password" name="password" class="form-control" placeholder="Enter password" required/>
+    </div>
+    <button type="submit" class="btn btn-primary w-100 fw-bold">Login</button>
+  </form>
+
+  <hr/>
+  <div class="text-center text-muted small">
+    <p class="mb-1"></p>Default Accounts:</p>
+    <p class="mb-0"><strong>Admin</strong>: admin / admin123</p>
+    <p class="mb-0"><strong>User</strong>: user1 / user123</p>
+  </div>
+
+  <div class="text-center mt-3">
+    <a href="{{ url_for('index') }}" class="text-decoration-none small">← Back to Home</a>
+  </div>
+</div>
+
+</body>
+</html>

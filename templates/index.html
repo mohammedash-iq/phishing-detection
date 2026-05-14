@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PhishGuard – Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+
+<body class="bg-light d-flex flex-column" style="min-height: 100vh;">
+
+    <nav class="navbar navbar-dark bg-dark px-4">
+        <span class="navbar-brand fw-bold">PhishGuard</span>
+        <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-sm">Login</a>
+    </nav>
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-sm border-0 mb-4">
+                    <div class="card-body text-center px-5 py-5">
+                        <div class="fs-1 mb-3">🛡️</div>
+                        <h1 class="fw-bold mb-3">PhishGuard</h1>
+                        <p class="text-muted mb-4">
+                            AI-powered phishing email detection for admins and users.
+                            Log in to scan emails, view history, and train the model.
+                        </p>
+                        <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg px-5 fw-bold">Get Started</a>
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="card shadow-sm border-0 p-4 text-center">
+                            <div class="fs-2">🔐</div>
+                            <p class="mb-0 fw-semibold">Secure access</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card shadow-sm border-0 p-4 text-center">
+                            <div class="fs-2">📧</div>
+                            <p class="mb-0 fw-semibold">Email analysis</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card shadow-sm border-0 p-4 text-center">
+                            <div class="fs-2">⚙️</div>
+                            <p class="mb-0 fw-semibold">Trainable AI model</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm border-0 mt-4">
+                    <div class="card-body">
+                        <h5 class="fw-bold">Default login accounts</h5>
+                        <p class="mb-1"><strong>Admin</strong>: admin / admin123</p>
+                        <p class="mb-0"><strong>User</strong>: user1 / user123</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center py-3 mt-auto">
+        <p class="mb-0 small">AI Powered Phishing Email Detection System &copy; 2026</p>
+    </footer>
+
+</body>
+
+</html>

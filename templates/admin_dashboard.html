@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard – PhishGuard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+</head>
+<body class="bg-light">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-dark bg-dark px-4">
+  <span class="navbar-brand fw-bold">PhishGuard — Admin</span>
+  <div class="d-flex gap-2">
+    <a href="{{ url_for('manage_users') }}" class="btn btn-outline-light btn-sm">Users</a>
+    <a href="{{ url_for('logout') }}" class="btn btn-outline-danger btn-sm">Logout</a>
+  </div>
+</nav>
+
+<div class="container py-4">
+
+  <!-- Flash messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+
+  <h4 class="fw-bold mb-4">Welcome, {{ session['username'] }}</h4>
+
+  <!-- STATS CARDS -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="card text-center shadow-sm border-0 p-3">
+        <div class="fs-1">📧</div>
+        <h2 class="fw-bold">{{ total_scans }}</h2>
+        <p class="text-muted mb-0">Total Emails Scanned</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-center shadow-sm border-0 p-3 border-start border-danger border-3">
+        <div class="fs-1">🟥</div>
+        <h2 class="fw-bold text-danger">{{ phishing_cnt }}</h2>
+        <p class="text-muted mb-0">Phishing Detected</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-center shadow-sm border-0 p-3 border-start border-success border-3">
+        <div class="fs-1">🟩</div>
+        <h2 class="fw-bold text-success">{{ safe_cnt }}</h2>
+        <p class="text-muted mb-0">Safe Emails</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRAIN MODEL -->
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-body d-flex align-items-center justify-content-between flex-wrap gap-3">
+      <div>
+        <h5 class="fw-bold mb-1"> Machine Learning Model</h5>
+        {% if model_trained %}
+          <span class="badge bg-success fs-6">Model is Trained &amp; Ready</span>
+        {% else %}
+          <span class="badge bg-warning text-dark fs-6">Model Not Trained Yet</span>
+        {% endif %}
+        <p class="text-muted small mt-1 mb-0">
+          Train the Naive Bayes model on the phishing email dataset.
+          Click the button to (re-)train it.
+        </p>
+      </div>
+      <form method="POST" action="{{ url_for('train_model_route') }}">
+        <button type="submit" class="btn btn-primary fw-bold px-4">
+          ⚙️ Train Model Now
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- RECENT SCANS TABLE -->
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-white fw-bold">Recent Scan Reports (last 10)</div>
+    <div class="card-body p-0">
+      {% if recent_scans %}
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>#</th>
+              <th>User</th>
+              <th>Email Snippet</th>
+              <th>Result</th>
+              <th>Confidence</th>
+              <th>Scanned At</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for scan in recent_scans %}
+            <tr>
+              <td>{{ loop.index }}</td>
+              <td><strong>{{ scan['username'] }}</strong></td>
+              <td class="text-muted small">{{ scan['email_text'][:60] }}…</td>
+              <td>
+                {% if 'Phishing' in scan['result'] %}
+                  <span class="badge bg-danger">🟥 Phishing</span>
+                {% else %}
+                  <span class="badge bg-success">🟩 Safe</span>
+                {% endif %}
+              </td>
+              <td>{{ scan['confidence'] }}%</td>
+              <td class="text-muted small">{{ scan['scanned_at'] }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+        <div class="text-center text-muted py-4">No scans yet. Users haven't analysed any emails.</div>
+      {% endif %}
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

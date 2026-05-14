@@ -1,0 +1,25 @@
+body {
+  background: #f8f9fa;
+  color: #212529;
+}
+
+.card {
+  border-radius: 1rem;
+}
+
+.navbar-brand {
+  letter-spacing: 0.04em;
+}
+
+.btn:disabled,
+.btn[disabled] {
+  opacity: 0.65;
+}
+
+.alert {
+  border-radius: 0.85rem;
+}
+
+footer {
+  font-size: 0.9rem;
+}

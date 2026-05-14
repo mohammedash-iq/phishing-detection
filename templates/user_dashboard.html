@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Check Email – PhishGuard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+</head>
+<body class="bg-light">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-dark bg-dark px-4">
+  <span class="navbar-brand fw-bold">🛡️ PhishGuard</span>
+  <div class="d-flex align-items-center gap-3">
+    <span class="text-white small">{{ session['username'] }}</span>
+    <a href="{{ url_for('logout') }}" class="btn btn-outline-danger btn-sm">Logout</a>
+  </div>
+</nav>
+
+<div class="container py-4" style="max-width: 800px;">
+
+  <!-- Flash messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+
+  <h4 class="fw-bold mb-4">Check Your Email</h4>
+
+  <!-- MODEL STATUS WARNING -->
+  {% if not model_trained %}
+  <div class="alert alert-warning">
+     The AI model has not been trained yet. Please contact an administrator to train the model first.
+  </div>
+  {% endif %}
+
+  <!-- EMAIL INPUT FORM -->
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+      <p class="text-muted mb-3">
+        Copy and paste the email content below. Our AI will tell you whether it is
+        <strong class="text-success">Safe</strong> or a
+        <strong class="text-danger">Phishing</strong> attempt.
+      </p>
+      <form method="POST" action="{{ url_for('check_email') }}">
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Email Content</label>
+          <textarea
+            name="email_text"
+            class="form-control"
+            rows="6"
+            placeholder="Paste the email subject and body here..."
+            required
+            {% if not model_trained %}disabled{% endif %}
+          ></textarea>
+        </div>
+        <button
+          type="submit"
+          class="btn btn-primary fw-bold px-4"
+          {% if not model_trained %}disabled{% endif %}
+        >
+           Analyse Email
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SAMPLE PHISHING EMAIL (for demo) -->
+  <div class="card border-warning mb-4">
+    <div class="card-header bg-warning text-dark fw-bold">
+       Demo Tip — Try pasting this phishing example:
+    </div>
+    <div class="card-body">
+      <p class="small font-monospace mb-2" id="demo-text">
+        Urgent: Your bank account has been compromised. Click here immediately to verify
+        your details and prevent account suspension. Failure to act within 24 hours will
+        result in permanent account closure.
+      </p>
+      <button class="btn btn-outline-warning btn-sm" onclick="copyDemo()"> Copy to Clipboard</button>
+    </div>
+  </div>
+
+  <!-- SCAN HISTORY -->
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-white fw-bold"> Your Scan History (last 10)</div>
+    <div class="card-body p-0">
+      {% if history %}
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>#</th>
+              <th>Email Snippet</th>
+              <th>Result</th>
+              <th>Confidence</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in history %}
+            <tr>
+              <td>{{ loop.index }}</td>
+              <td class="text-muted small">{{ item['email_text'][:60] }}…</td>
+              <td>
+                {% if 'Phishing' in item['result'] %}
+                  <span class="badge bg-danger">🔴 Phishing</span>
+                {% else %}
+                  <span class="badge bg-success">🟢 Safe</span>
+                {% endif %}
+              </td>
+              <td>{{ item['confidence'] }}%</td>
+              <td class="text-muted small">{{ item['scanned_at'] }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+        <div class="text-center text-muted py-4">
+          No scans yet. Paste an email above to get started!
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+</div>
+
+<script>
+function copyDemo() {
+  const text = document.getElementById("demo-text").innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    alert("Demo phishing email copied! Paste it into the text area above.");
+  });
+}
+</script>
+
+</body>
+</html>
