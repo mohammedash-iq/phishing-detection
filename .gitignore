@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Database files
+*.sqlite3
+phishing_detector.db
+
+# Model artifacts
+model/phishing_model.pkl
+
+# Virtual environments
+venv/
+.env
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store

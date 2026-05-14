@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Result – PhishGuard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+</head>
+<body class="bg-light d-flex flex-column" style="min-height: 100vh;">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-dark bg-dark px-4">
+  <span class="navbar-brand fw-bold">🛡️ PhishGuard</span>
+  <a href="{{ url_for('logout') }}" class="btn btn-outline-danger btn-sm">Logout</a>
+</nav>
+
+<div class="container py-5 flex-grow-1" style="max-width: 700px;">
+
+  <!-- RESULT CARD -->
+  {% if 'Phishing' in result %}
+  <!-- ── PHISHING ── -->
+  <div class="card shadow border-danger border-3 text-center p-4 mb-4">
+    <div style="font-size: 5rem;">🔴</div>
+    <h2 class="fw-bold text-danger mt-2">Phishing Email Detected!</h2>
+    <p class="text-muted">This email shows signs of a phishing attempt. Do <strong>NOT</strong> click any links or provide personal information.</p>
+    <div class="my-3">
+      <span class="badge bg-danger fs-5 px-4 py-2">🟨 PHISHING</span>
+    </div>
+    <div class="progress mt-3" style="height: 20px;">
+      <div class="progress-bar bg-danger" style="width: {{ confidence }}%;" role="progressbar">
+        Confidence: {{ confidence }}%
+      </div>
+    </div>
+  </div>
+
+  <!-- SAFETY TIPS -->
+  <div class="card border-0 shadow-sm mb-4">
+    <div class="card-header bg-danger text-white fw-bold">🛡️ What to do:</div>
+    <ul class="list-group list-group-flush">
+      <li class="list-group-item">🟥 Do NOT click any links in the email.</li>
+      <li class="list-group-item">🟥 Do NOT provide your password or banking details.</li>
+      <li class="list-group-item">🟩 Mark the email as spam in your email client.</li>
+      <li class="list-group-item">🟩 Report it to your IT department or email provider.</li>
+      <li class="list-group-item">🟩 Delete the email immediately.</li>
+    </ul>
+  </div>
+
+  {% else %}
+  <!-- ── SAFE ── -->
+  <div class="card shadow border-success border-3 text-center p-4 mb-4">
+    <div style="font-size: 5rem;">🟢</div>
+    <h2 class="fw-bold text-success mt-2">Email Looks Safe!</h2>
+    <p class="text-muted">Our AI did not detect any phishing patterns. However, always be cautious with unexpected emails.</p>
+    <div class="my-3">
+      <span class="badge bg-success fs-5 px-4 py-2">🟢 SAFE</span>
+    </div>
+    <div class="progress mt-3" style="height: 20px;">
+      <div class="progress-bar bg-success" style="width: {{ confidence }}%;" role="progressbar">
+        Confidence: {{ confidence }}%
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- EMAIL PREVIEW -->
+  <div class="card border-0 shadow-sm mb-4">
+    <div class="card-header bg-white fw-bold">📧 Email Analysed</div>
+    <div class="card-body">
+      <p class="font-monospace small text-muted" style="white-space: pre-wrap;">{{ email_text[:400] }}{% if email_text|length > 400 %}…{% endif %}</p>
+    </div>
+  </div>
+
+  <a href="{{ url_for('user_dashboard') }}" class="btn btn-primary fw-bold px-4">← Check Another Email</a>
+
+</div>
+
+<footer class="bg-dark text-white text-center py-3 mt-auto">
+  <p class="mb-0 small">AI Powered Phishing Email Detection System &copy; 2026</p>
+</footer>
+
+</body>
+</html>
